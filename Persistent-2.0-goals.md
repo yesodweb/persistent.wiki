@@ -39,3 +39,10 @@ get :: (PersistStoreBackend backend, HasPersistBackend env backend, MonadReader 
     => Key entity
     -> m (Maybe entity)
 ```
+
+
+# Triggers
+
+Much like database triggers, but executed from Haskell. For example, what if you wanted to have an audit log of changes? Right now you would need to create [separate functions](http://devblog.soostone.com/posts/2013-05-10-snaplet-actionlog.html) such as loggedInsert. But then you need to have control over every insert and change it to loggedInsert.
+
+Ideally triggers would be a transformer layer, but an easier route may be to register them in IO (TCache does this).
