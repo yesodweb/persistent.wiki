@@ -24,3 +24,18 @@ And then have a monadic interface which is essentially just a `ReaderT` provided
 ## Drop MonadResource and MonadLogger constraints for SQL
 
 Strongly related, we really don't need these constraints. A logger function can be passed in when creating a connection pool, and we can almost always use a bracket pattern instead of ResourceT. For the cases where we really do need specialized resource management, we should use [the new Resource monad](http://hackage.haskell.org/package/resourcet-0.4.10/docs/Control-Monad-Trans-Resource.html#g:11).
+
+# Maybe: remove unneeded newtype wrappers
+
+Lots of client code ends up specifying `SqlPersistT` as a required concrete type, but this can be overly restrictive for users. We really just need some kind of a reader environment providing access to the backend type I referred to above. We can use Edward Kmett's `Has` typeclass trick in theory:
+
+```haskell
+class PersistStoreBackend backend => HasPersistBackend env backend | env -> backend where
+    persistBackend :: env -> backend
+    -- or be lensy
+    persistBackend :: Functor f -> (backend -> f backend) -> env -> f env
+
+get :: (PersistStoreBackend backend, HasPersistBackend env backend, MonadReader env m, PersistEntity entity, MonadIO m)
+    => Key entity
+    -> m (Maybe entity)
+```
