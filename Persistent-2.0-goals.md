@@ -10,3 +10,17 @@ This comes down to two major areas:
 Michael's recommendation: `Key` should become an associated type (synonym or data, I'm not sure yet). Depending on the exact case, this can take a few different representations. In a pure SQL setup, this would be a wrapper around an `Int64`. In a composite key setup, it might be a `[PersistValue]`. Mongo would use a `ByteString`.
 
 We will ideally keep the ability to have datatypes which are backend agnostic to allow a library to define data types used by both SQL and Mongo backends, like yesod-auth's HashDB currently does. However, if that use case turns out to greatly restrict our options, we can consider a different route.
+
+# Simplified monad stack handling
+
+An issue I (Michael) have run into is complications with complex monad stacks. This is unfortunate, since all current backends could essentially drop their specialized monads and just expect a `Connection` value to be passed in to all functions. (This isn't true right now due to how the mongoDB package works, but that could be fixed upstream.)
+
+Ideally, I'd like all functions to have core signatures such as:
+
+    getImpl :: Key entity -> backend -> IO (Maybe entity)
+
+And then have a monadic interface which is essentially just a `ReaderT` provided for convenience.
+
+## Drop MonadResource and MonadLogger constraints for SQL
+
+Strongly related, we really don't need these constraints. A logger function can be passed in when creating a connection pool, and we can almost always use a bracket pattern instead of ResourceT. For the cases where we really do need specialized resource management, we should use [the new Resource monad](http://hackage.haskell.org/package/resourcet-0.4.10/docs/Control-Monad-Trans-Resource.html#g:11).
