@@ -43,6 +43,20 @@ get :: (PersistStoreBackend backend, HasPersistBackend env backend, MonadReader 
 
 # Triggers
 
-Much like database triggers, but executed from Haskell. For example, what if you wanted to have an audit log of changes? Right now you would need to create [separate functions](http://devblog.soostone.com/posts/2013-05-10-snaplet-actionlog.html) such as loggedInsert. But then you need to have control over every insert and change it to loggedInsert.
+Code that executes on changes.
 
 Ideally triggers would be a transformer layer, but an easier route may be to register them in IO (TCache does this).
+
+Our thoughts on this are still raw, and this may not get implemented for 2.0
+
+Much like database triggers, but executed from Haskell. For example, what if you wanted to have an audit log of changes? Right now you would need to create [separate functions](http://devblog.soostone.com/posts/2013-05-10-snaplet-actionlog.html) such as loggedInsert. But then you need to have control over every insert and change it to loggedInsert.
+
+Loggging database changes could be handled in the background, even by a separate process via a queue. There are different types of triggers.
+
+* triggers that can be handled by database triggers
+* triggers that the database doesn't have enough information to handle
+* triggers that are convenient to do in Haskell (automatically set an updatedAt field)
+
+If the database can handle a trigger, one still might want a trigger to reside in the application or to be generated so that data can be portable across databases.
+
+Another thing to think about is if this concept ties in to the concept of auto-updating the client-side when data changes.
