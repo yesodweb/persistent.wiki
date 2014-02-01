@@ -59,3 +59,9 @@ If the database can handle a trigger, one still might want a trigger to be gener
 Another thing to think about is if this concept ties in to the concept of auto-updating the client-side when data changes. If triggers exist only in an application, then we run into trouble if there is a second application that writes to the database. For example, it is easy enough to automatically send an e-mail from  our Haskell application when a model changes. If we have multiple writers then we need our Haskell application to be automatically notified when the model changes.
 
 So the simple way to deal with triggers that can't be performed by the database is to put all triggers in a single application and tie them to the writes done by that application. The correct but hard way is to have the application triggers respond to changes in the database. In some cases both approaches may be needed: an application may want to ignore changes performed by other applications (allow admin access for data editing).
+
+# Change handling of UTCTime in PostgreSQL
+
+The current behavior is based on a misreading of the PostgreSQL docs. In particular, we originally understood `TIMESTAMP WITH TIME ZONE` to maintain both the timestamp *and* the timezone, which made `ZonedTime` the more appropriate encoding. As it turns out, PostgreSQL does *not* maintain timezone information, and `WITH TIME ZONE` simply means "store as UTC."
+
+Resolution: switch over to using `WITH TIME ZONE` for all UTCTime fields. We need to determine if some kind of attribute should be required during transition time to allow users to update their database manually.
