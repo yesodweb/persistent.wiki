@@ -2,3 +2,19 @@ Welcome to the persistent wiki!
 
 Get started with Persistent at: http://www.yesodweb.com/book/persistent
 
+
+**Persistent with MongoDB:**
+
+Some code snippets:
+
+[Basic MongoDB connection and queries](https://github.com/yesodweb/yesod/wiki/Rawmongo)
+
+[Non scaffolded MongoDB app](https://github.com/yesodweb/yesod/wiki/Non-scaffolded-MongoDB-App)
+
+[Scaffolded without Foundation](https://github.com/yesodweb/yesod/wiki/Using-Database.Persist.runPool-without-Foundation)
+
+[Using the raw MongoDB driver](https://github.com/yesodweb/yesod/wiki/Raw-Mongo)
+
+
+Head to the [API docs](http://yesodweb.github.io/persistent/persistent-mongoDB/Database-Persist-MongoDB.html)  for more detail
+
