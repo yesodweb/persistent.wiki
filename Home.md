@@ -4,7 +4,7 @@ Get started with Persistent at: http://www.yesodweb.com/book/persistent
 
 ** External Documentation **
 
-[https://www.fpcomplete.com/school/advanced-haskell/persistent-in-detail](School of Haskell documentation)
+[School of Haskell documentation](https://www.fpcomplete.com/school/advanced-haskell/persistent-in-detail)
 
 **Persistent with MongoDB:**
 
