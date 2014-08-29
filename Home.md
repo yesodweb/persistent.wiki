@@ -21,3 +21,6 @@ Some code snippets:
 
 Head to the [API docs](http://yesodweb.github.io/persistent/persistent-mongoDB/Database-Persist-MongoDB.html)  for more detail
 
+3rd-party packages
+
+* [https://github.com/jcristovao/migrationplus](Triggers for SQL)
