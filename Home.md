@@ -23,4 +23,4 @@ Head to the [API docs](http://yesodweb.github.io/persistent/persistent-mongoDB/D
 
 3rd-party packages
 
-* [https://github.com/jcristovao/migrationplus](Triggers for SQL)
+* [Triggers for SQL](https://github.com/jcristovao/migrationplus)
