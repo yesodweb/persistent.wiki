@@ -81,12 +81,15 @@ Person sql=peoples
     name Text
 ```
 
+
 ## Change table/collection id field name and/or type (persistent >= 2.1)
 
 ```
-Person idName=name idtType=Text
+Person
+   Id    UTCTime default=DateTime('now') sql=my_id_name
    phone Text
 ```
+
 
 ## Sum types
 
