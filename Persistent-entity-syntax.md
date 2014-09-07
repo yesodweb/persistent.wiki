@@ -84,9 +84,19 @@ Person sql=peoples
 
 ## Change table/collection id field name and/or type (persistent >= 2.1)
 
+Database name change.
+
 ```
 Person
-   Id    UTCTime default=DateTime('now') sql=my_id_name
+   Id         sql=my_id_name
+   phone Text
+```
+
+Haskell type change. You need to use default= to tell it what to do on insertion.
+
+```
+Person
+   Id    UTCTime default=DateTime('now')
    phone Text
 ```
 
