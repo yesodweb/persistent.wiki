@@ -96,10 +96,12 @@ Haskell type change. You need to use default= to tell it what to do on insertion
 
 ```
 Person
-   Id    UTCTime default=DateTime('now')
+   Id    Day default=CURRENT_DATE
    phone Text
 ```
 
+`default=` works for SQL databases, and is backend specific.
+For MongoDB currently one always needs to create the key on the application side and use `insertKey`. `insert` will not work correctly. Sql backends can also do this if default does not work.
 
 ## Sum types
 
