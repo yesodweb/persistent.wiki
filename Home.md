@@ -1,15 +1,15 @@
 Get started with Persistent at: http://www.yesodweb.com/book/persistent
 
-** External Documentation **
+## External Documentation
 
 [School of Haskell documentation](https://www.fpcomplete.com/school/advanced-haskell/persistent-in-detail)
 
-** persistent libraries **
+## persistent libraries
 
 * [Triggers for SQL](https://github.com/jcristovao/migrationplus)
 * [ODBC](https://github.com/gbwey/persistent-odbc)
 
-**Persistent with MongoDB:**
+## Persistent with MongoDB
 
 Some code snippets:
 
