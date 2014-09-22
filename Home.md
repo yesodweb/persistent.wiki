@@ -8,6 +8,7 @@ Get started with Persistent at: http://www.yesodweb.com/book/persistent
 
 * [Triggers for SQL](https://github.com/jcristovao/migrationplus)
 * [ODBC](https://github.com/gbwey/persistent-odbc)
+* [Zookeeper](https://hackage.haskell.org/package/persistent-zookeeper)
 
 ## Persistent with MongoDB
 
