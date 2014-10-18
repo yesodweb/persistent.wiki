@@ -107,6 +107,11 @@ Person
 For MongoDB currently one always needs to create the key on the application side and use `insertKey`. `insert` will not work correctly. Sql backends can also do this if default does not work.
 
 
+## Primary and Foreign keys
+
+The [tests for this feature](https://github.com/yesodweb/persistent/blob/master/persistent-test/CompositeTest.hs#L53) demonstrates their usage
+
+
 ## Sum types
 
 You'll frequently want to store an enum of values in your database. For example, you might describe a `Person`'s employment status as being `Employed`, `Unemployed`, or `Retired`. In Haskell this is represented with a sum type, and Persistent provides a Template Haskell function to marshall these values to and from the database:
