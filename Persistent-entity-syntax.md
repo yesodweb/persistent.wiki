@@ -1,4 +1,4 @@
-Persistent's entity syntax has acquired quite a few special cases. The goal of this page is to document all of them. This page is not yet fully up-to-date, please contribute!
+Persistent's entity file syntax.
 
 ## Conversion table (migrations)
 
@@ -54,6 +54,7 @@ TimeOfDay       | Time
 
 See [MySQL.Simple.Result](http://hackage.haskell.org/package/mysql-simple/docs/Database-MySQL-Simple-Result.html)
 
+
 ## Deriving
 
 Persistent automatically derives some typeclasses, but the typeclasses derived can be changed.
@@ -64,6 +65,7 @@ Person
     deriving Show
 ```
 
+
 ## JSON instances
 
 You can automatically get ToJSON and FromJSON instances for any entity by adding `json` to the entity line:
@@ -73,6 +75,7 @@ Person json
     name Text
 ```
 Requires `{-# LANGUAGE FlexibleInstances #-}`
+
 
 ## Changing table/collection name
 
@@ -102,6 +105,7 @@ Person
 
 `default=` works for SQL databases, and is backend specific.
 For MongoDB currently one always needs to create the key on the application side and use `insertKey`. `insert` will not work correctly. Sql backends can also do this if default does not work.
+
 
 ## Sum types
 
@@ -145,6 +149,7 @@ You can export the Employment module from Import to use it across your app:
 import Employment as Import
 ```
 
+
 ## sqltype=
 
 By default, Persistent maps the Haskell types you specify in the Models DSL to an appropriate SQL type in the database (refer to the [conversion table](#conversion-table-migrations) above for the default mappings). Using the `sqltype=` option, you can  customize the SQL type Persistent uses for your column. Use cases include:
@@ -160,6 +165,7 @@ User
     username Text sqltype=varchar(255)
 ```
 
+
 ### Nullable fields
 
 By default fields will have `NOT NULL` added. To allow `NULL` values, add `Maybe`.
@@ -169,6 +175,7 @@ By default fields will have `NOT NULL` added. To allow `NULL` values, add `Maybe
 To add `DEFAULT NULL`
 
     string Text Maybe default=Nothing
+
 
 ## default=
 
@@ -199,6 +206,7 @@ created       | timestamp without time zone | not null default now()
 
 Then use the listed default value SQL inside your `models` file.
 
+
 ## MigrationOnly
 
 Introduced with `persistent-template` 1.2.0. The purpose of this attribute is to mark a field which will be entirely ignored by the normal processing, but retained in the database definition for purposes of migration. This means, in SQL, a column will not be flagged for removal by the migration scripts, even though it is not used in your code. This is useful for phasing out usage of a column before entirely removing it, or having columns which are needed by other tools but not by Persistent.
@@ -212,13 +220,16 @@ Person
 
 Note that you almost certainly want to either mark the field as `Maybe` or provide a default value, otherwise insertions will fail.
 
+
 ## SafeToRemove
 
 This is intended to be used as part of a deprecation of a field, after `MigrationOnly` has been used usually. This works somewhat as a superset of the functionality of MigrationOnly. In addition, the field will be removed from the database if it is present. Note that this is a destructive change which you are marking as safe.
 
+
 ## Constraints
 
 Migration will remove any manual constraints from your tables. Exception: constraints whose names begin with the string `__manual_` (which starts with two underscores) will be preserved.
+
 
 ### Uniqueness
 
