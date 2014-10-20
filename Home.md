@@ -1,5 +1,9 @@
 Get started with Persistent at: http://www.yesodweb.com/book/persistent
 
+## Wiki
+
+[https://github.com/yesodweb/persistent/wiki/Persistent-entity-syntax](Entity Syntax)
+
 ## External Documentation
 
 [School of Haskell documentation](https://www.fpcomplete.com/school/advanced-haskell/persistent-in-detail)
