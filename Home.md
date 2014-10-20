@@ -2,7 +2,7 @@ Get started with Persistent at: http://www.yesodweb.com/book/persistent
 
 ## Wiki
 
-[https://github.com/yesodweb/persistent/wiki/Persistent-entity-syntax](Entity Syntax)
+[Entity Syntax](https://github.com/yesodweb/persistent/wiki/Persistent-entity-syntax)
 
 ## External Documentation
 
