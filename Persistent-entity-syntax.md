@@ -238,5 +238,13 @@ Migration will remove any manual constraints from your tables. Exception: constr
 
 ### Uniqueness
 
-    example Text
-    UniqueExample example
+Each uniqueness constraint must start with an uppercase letter (it does not have to be prefixed with 'Unique', that is just a convention) followed by one or more fields.
+
+```
+Person
+    firstName Text
+    lastName Text
+    age Int
+    UniqueFA firstName age
+    UniqueL lastName
+```
