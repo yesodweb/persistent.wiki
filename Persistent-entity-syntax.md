@@ -12,9 +12,9 @@ Rational   |  NUMERIC(22, 12)     |  DECIMAL(32,20    | *Unsupported* |  NUMERIC
 Bool       |  BOOLEAN             |  TINYINT(1)       | Boolean       |  BOOLEAN
 Day        |  DATE                |  DATE             | NumberLong    |  DATE
 TimeOfDay  |  TIME                |  TIME             | *Unsupported* |  TIME
-UTCTime    |  TIMESTAMP           |  DATETIME         | Date          |  TIMESTAMP
-ZonedTime  |  TIMESTAMP+TIMEZONE  |  VARCHAR(50)      | String        |  TIMESTAMP
+UTCTime\*  |  TIMESTAMP           |  DATETIME         | Date          |  TIMESTAMP
 
+\* Support for `ZonedTime` was dropped in persistent 2.0. `UTCTime` can be used with `timestamp without timezone` and `timestamp with timezone` in PostGre SQL. See also [[the section below about timezone support|persistent-entity-syntax#times-with-timezones]].
 
 ## Compatibility tables
 
@@ -248,3 +248,13 @@ Person
     UniqueFA firstName age
     UniqueL lastName
 ```
+
+## Times with timezones
+
+Storing times with timezones in one type in databases is not possible, although it seems that it should be possible (`timezone` and `timezonetz` in PostGre SQL). Thats why starting with persistent 2.0, all times will be mapped to `UTCTime`. If you need to store timezone information along with times in a database, store the timezone in a second field. Here are some links about the topic with further information:
+
+* https://github.com/yesodweb/persistent/issues/290
+* https://groups.google.com/forum/#!msg/yesodweb/MIfcV2bwM80/8QLFpgp1LykJ
+* http://stackoverflow.com/questions/14615271/postgres-timestamp/14616640#14616640
+* http://justatheory.com/computers/databases/postgresql/use-timestamptz.html
+* https://github.com/nikita-volkov/hasql-postgres/issues/1
