@@ -14,7 +14,7 @@ Day        |  DATE                |  DATE             | NumberLong    |  DATE
 TimeOfDay  |  TIME                |  TIME             | *Unsupported* |  TIME
 UTCTime\*  |  TIMESTAMP           |  DATETIME         | Date          |  TIMESTAMP
 
-\* Support for `ZonedTime` was dropped in persistent 2.0. `UTCTime` can be used with `timestamp without timezone` and `timestamp with timezone` in Postgre SQL. See also [[the section below about timezone support|persistent-entity-syntax#times-with-timezones]].
+\* Support for `ZonedTime` was dropped in persistent 2.0. `UTCTime` can be used with `timestamp without timezone` and `timestamp with timezone` in PostgreSQL. See also [[the section below about timezone support|persistent-entity-syntax#times-with-timezones]].
 
 ## Compatibility tables
 
