@@ -6,7 +6,8 @@ Get started with Persistent at: http://www.yesodweb.com/book/persistent
 
 ## External Documentation
 
-[School of Haskell documentation](https://www.fpcomplete.com/school/advanced-haskell/persistent-in-detail)
+* [School of Haskell documentation](https://www.fpcomplete.com/school/advanced-haskell/persistent-in-detail)
+* [uuid example](http://michaelxavier.net/posts/2015-04-14-Adding-a-UUID-Column-to-a-Persistent-Table.html)
 
 ## persistent libraries
 
