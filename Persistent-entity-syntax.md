@@ -2,7 +2,7 @@ Persistent's entity file syntax.
 
 ## Conversion table (migrations)
 
-Haskell	   |   PostgreSQL         |  MySQL            |  MongoDB      |  SQLLite
+Haskell	   |   PostgreSQL         |  MySQL            |  MongoDB      |  SQLite
 -----------|----------------------|-------------------|---------------|---------
 Text	   |  VARCHAR             |  TEXT             | String        |  VARCHAR
 ByteString |  BYTEA               |  BLOB             | BinData       |  BLOB
