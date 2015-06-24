@@ -8,7 +8,7 @@ Text	   |  VARCHAR             |  TEXT             | String        |  VARCHAR
 ByteString |  BYTEA               |  BLOB             | BinData       |  BLOB
 Int        |  INT8                |  BIGINT(20)       | NumberLong    |  INTEGER
 Double     |  DOUBLE PRECISION    |  DOUBLE           | Double        |  REAL
-Rational   |  NUMERIC(22, 12)     |  DECIMAL(32,20    | *Unsupported* |  NUMERIC(32,20)
+Rational   |  NUMERIC(22, 12)     |  DECIMAL(32,20)   | *Unsupported* |  NUMERIC(32,20)
 Bool       |  BOOLEAN             |  TINYINT(1)       | Boolean       |  BOOLEAN
 Day        |  DATE                |  DATE             | NumberLong    |  DATE
 TimeOfDay  |  TIME                |  TIME             | *Unsupported* |  TIME
