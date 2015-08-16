@@ -2,7 +2,7 @@ Database configuration may change the semantics of your database in important wa
 
 ## MySQL
 
-By default, MySQL will truncate too-long values, which can corrupt data (by e.g. truncating a binary file) or cause unexpected behavior. If you'd like to have MySQL raise an error instead, enable [strict mode](http://dev.mysql.com/doc/refman/5.6/en/innodb-parameters.html#sysvar_innodb_strict_mode). You can enable this by editing your `my.cnf` file:
+By default, MySQL will truncate too-long values, which can corrupt data (by e.g. truncating a binary file) or cause [unexpected behavior](https://github.com/yesodweb/persistent/issues/122). If you'd like to have MySQL raise an error instead, enable [strict mode](http://dev.mysql.com/doc/refman/5.6/en/innodb-parameters.html#sysvar_innodb_strict_mode). You can enable this by editing your `my.cnf` file:
 
 ```
 sql_mode="STRICT_ALL_TABLES"
