@@ -62,7 +62,7 @@ Persistent automatically derives some typeclasses, but the typeclasses derived c
 ```
 Person
     name Text
-    deriving Show
+    deriving Show Read
 ```
 
 
