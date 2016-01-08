@@ -117,6 +117,8 @@ The [tests for this feature](https://github.com/yesodweb/persistent/blob/master/
 
 ## Sum types
 
+### Field level
+
 You'll frequently want to store an enum of values in your database. For example, you might describe a `Person`'s employment status as being `Employed`, `Unemployed`, or `Retired`. In Haskell this is represented with a sum type, and Persistent provides a Template Haskell function to marshall these values to and from the database:
 
 ```haskell
@@ -159,6 +161,9 @@ You can export the Employment module from Import to use it across your app:
 import Employment as Import
 ```
 
+### Entity-level
+
+The [tests for this feature](https://github.com/yesodweb/persistent/blob/master/persistent-test/SumTypeTest.hs#L35) demonstrates their usage
 
 ## sqltype=
 
