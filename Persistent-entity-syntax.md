@@ -112,8 +112,7 @@ For MongoDB currently one always needs to create the key on the application side
 
 ## Primary and Foreign keys
 
-The [tests for this feature](https://github.com/yesodweb/persistent/blob/master/persistent-test/CompositeTest.hs#L53) demonstrates their usage
-
+The [tests for this feature](https://github.com/yesodweb/persistent/blob/master/persistent-test/src/CompositeTest.hs#L53) demonstrates their usage
 
 ## Laziness
 
