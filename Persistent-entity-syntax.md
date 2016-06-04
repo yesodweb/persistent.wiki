@@ -167,7 +167,7 @@ import Employment as Import
 
 ### Entity-level
 
-The [tests for this feature](https://github.com/yesodweb/persistent/blob/master/persistent-test/src/SumTypeTest.hs#L35) demonstrates their usage
+The [tests for this feature](https://github.com/yesodweb/persistent/blob/master/persistent-test/src/SumTypeTest.hs#L35) demonstrates their usage. Note the use of the sign `+` in front of the entity name.
 
 ## sqltype=
 
