@@ -88,17 +88,17 @@ Person sql=peoples
 ```
 
 
-## Change table/collection id field name and/or type (persistent >= 2.1)
+## Change table/collection key definition (field name and/or type ,persistent >= 2.1)
 
-Database name change.
+`Id` defines the column to use to define the key of the entity.
+Without type, the default backend key type will be used. You can change it's database name using the `sql` attributes :
 
 ```
 Person
    Id         sql=my_id_name
    phone Text
 ```
-
-Haskell type change. You need to use default= to tell it what to do on insertion.
+With a Haskell type, the corresponding type is used. Note that you'll need to use default= to tell it what to do on insertion.
 
 ```
 Person
@@ -109,6 +109,14 @@ Person
 `default=` works for SQL databases, and is backend specific.
 For MongoDB currently one always needs to create the key on the application side and use `insertKey`. `insert` will not work correctly. Sql backends can also do this if default does not work.
 
+`sqltype` can also be used to specify a different database type
+
+```Currency
+    Id String sqltype=varchar(3) sql=code
+```
+
+Composite key (using multiple columns) can also be defined using `Primary` (see [Primary and Foreign keys](## Primary and Foreign Keys). 
+    
 
 ## Primary and Foreign keys
 
