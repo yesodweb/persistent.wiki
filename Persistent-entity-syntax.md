@@ -201,7 +201,7 @@ By default fields will have `NOT NULL` added. To allow `NULL` values, add `Maybe
 
 To add `DEFAULT NULL`
 
-    string Text Maybe default=Nothing
+    string Text Maybe default=NULL
 
 
 ## default=
